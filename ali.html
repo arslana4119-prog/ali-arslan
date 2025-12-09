@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ali Arslan – Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-soft: #050816;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.15);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.25);
+      --card-bg: rgba(15, 23, 42, 0.96);
+      --radius-xl: 1.5rem;
+      --shadow-soft: 0 24px 60px rgba(15, 23, 42, 0.8);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+       font-family: "Livvic", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 32px 16px;
+    }
+
+    @media (min-width: 900px) {
+      body {
+        padding: 40px 32px;
+      }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    @media (max-width: 900px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* SIDEBAR / LEFT PANEL */
+
+    .sidebar {
+      background: linear-gradient(145deg, #020617, #020617);
+      border-radius: var(--radius-xl);
+      padding: 26px 22px 22px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      position: sticky;
+      top: 24px;
+      align-self: start;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        position: static;
+      }
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .logo-pill {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 0 0, #a855f7, #22c55e);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #f9fafb;
+    }
+
+    .logo span:first-child {
+      font-size: 1rem;
+    }
+
+    .logo span:last-child {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .tag-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .profile-card {
+      background: radial-gradient(circle at top left, #1f2937 0, #020617 55%);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar {
+      width: 104px;
+      height: 104px;
+      border-radius: 32px;
+      background: conic-gradient(
+        from 160deg,
+        #4f46e5,
+        #22c55e,
+        #06b6d4,
+        #a855f7,
+        #4f46e5
+      );
+      padding: 4px;
+      margin-bottom: 18px;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 28px;
+      background: rgba(15, 23, 42, 0.95);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-card h1 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .profile-role {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+    }
+
+    .chip strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .uni-text {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .glow {
+      position: absolute;
+      inset: auto -50% -40%;
+      height: 190px;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.25), transparent);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .contact-block {
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-subtle);
+      padding: 18px 16px 14px;
+      background: rgba(15, 23, 42, 0.85);
+      margin-bottom: 18px;
+    }
+
+    .contact-block-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .contact-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #6b7280;
+      margin-bottom: 2px;
+    }
+
+    .contact-value a {
+      color: #e5e7eb;
+    }
+
+    .contact-value a:hover {
+      color: var(--accent);
+    }
+
+    .socials {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .social-pill {
+      font-size: 0.78rem;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .social-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .side-nav {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.35);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .side-nav a {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .side-nav a:hover {
+      border-color: rgba(99, 102, 241, 0.9);
+      color: #e5e7eb;
+      background: rgba(15, 23, 42, 1);
+    }
+
+    /* MAIN CONTENT / RIGHT PANEL */
+
+    .content {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      padding: 26px 24px 26px;
+      backdrop-filter: blur(26px);
+    }
+
+    @media (min-width: 900px) {
+      .content {
+        padding: 30px 30px 30px;
+      }
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 18px;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+    }
+
+    .top-nav span {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+    }
+
+    /* HERO */
+
+    .hero {
+      border-radius: 1.6rem;
+      padding: 26px 22px 26px;
+      background: radial-gradient(circle at top left, #1f2937 0, #020617 60%);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      margin-bottom: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        padding: 30px 26px 30px;
+      }
+    }
+
+    .hero h2 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      max-width: 720px;
+    }
+
+    .hero-title {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .hero-badge {
+      font-size: 0.72rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.09);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #bbf7d0;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      margin-top: 4px;
+      white-space: nowrap;
+    }
+
+    .hero-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      max-width: 620px;
+      line-height: 1.7;
+    }
+
+    .hero-highlight {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.18s ease;
+      background: none;
+      color: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #22c55e);
+      color: #f9fafb;
+      box-shadow: 0 16px 40px rgba(79, 70, 229, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 50px rgba(79, 70, 229, 0.6);
+    }
+
+    .btn-ghost {
+      border-color: rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(99, 102, 241, 0.9);
+      color: #e5e7eb;
+      background: rgba(15, 23, 42, 1);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta-item {
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+    }
+
+    .hero-orbit {
+      position: absolute;
+      right: -40px;
+      bottom: -40px;
+      width: 210px;
+      height: 210px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      opacity: 0.7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-orbit-inner {
+      width: 130px;
+      height: 130px;
+      border-radius: 999px;
+      border: 1px solid rgba(79, 70, 229, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      background: radial-gradient(circle, #020617 0, rgba(15, 23, 42, 0.95) 60%);
+    }
+
+    .hero-orbit-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #22c55e;
+      position: absolute;
+      top: 26px;
+      left: 52px;
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.9);
+    }
+
+    /* SECTIONS */
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    section {
+      padding: 22px 10px 18px;
+      margin-bottom: 22px;
+      border-radius: 1.4rem;
+      border: 1px solid rgba(30, 64, 175, 0.5);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.96) 0, #020617 70%);
+    }
+
+    @media (min-width: 900px) {
+      section {
+        padding: 26px 14px 22px;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 0 14px;
+    }
+
+    .section-title {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .section-pill {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .section-body {
+      padding: 0 14px 14px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    @media (min-width: 900px) {
+      .section-body {
+        padding: 0 18px 18px;
+      }
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 700px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 8px;
+    }
+
+    .bullet-list {
+      margin-top: 10px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .bullet-item {
+      display: flex;
+      gap: 10px;
+    }
+
+    .bullet-dot {
+      margin-top: 7px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* SKILLS */
+
+    .tags-group {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: var(--text-muted);
+    }
+
+    .tag strong {
+      color: #e5e7eb;
+    }
+
+    /* PROJECTS */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .project-card {
+      background: rgba(15, 23, 42, 0.98);
+      border-radius: 1.1rem;
+      padding: 14px 14px 12px;
+      border: 1px solid rgba(30, 64, 175, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .project-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .project-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .project-link {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    /* CONTACT / FOOTER */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 700px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 12px;
+      max-width: 520px;
+    }
+
+    .contact-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .contact-inline span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .mini-form {
+      display: grid;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+
+    .mini-form label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+      display: inline-block;
+    }
+
+    .mini-form input,
+    .mini-form textarea {
+      width: 100%;
+      border-radius: 0.8rem;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text-main);
+      padding: 8px 11px;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .mini-form textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .mini-form input:focus,
+    .mini-form textarea:focus {
+      border-color: rgba(99, 102, 241, 0.9);
+    }
+
+    .mini-form button {
+      margin-top: 4px;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      border: 1px solid rgba(99, 102, 241, 0.9);
+      background: rgba(15, 23, 42, 1);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: 0.18s ease;
+      justify-self: flex-start;
+    }
+
+    .mini-form button:hover {
+      background: rgba(17, 24, 39, 1);
+      transform: translateY(-1px);
+    }
+
+    .footer {
+      margin-top: 10px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      border-top: 1px dashed rgba(148, 163, 184, 0.35);
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- LEFT / SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo-row">
+        <div class="logo">
+          <div class="logo-pill">AA</div>
+          <div>
+            <span>Ali Arslan</span><br />
+            <span>Developer • GHL</span>
+          </div>
+        </div>
+        <div class="tag-pill">Available for work</div>
+      </div>
+
+      <div class="profile-card">
+        <div class="avatar">
+          <div class="avatar-inner">
+            <!-- Your profile image -->
+            <img src="https://storage.googleapis.com/msgsndr/I6h3ArIfvmG0VsBJibPx/media/69386bc97bf33e34fdc6e989.jpeg" alt="Ali Arslan" />
+          </div>
+        </div>
+        <h1>Ali Arslan</h1>
+        <div class="profile-role">BS-IT Student &amp; GHL Developer</div>
+
+        <div class="chips">
+          <div class="chip"><strong>BS-IT</strong> • University of Education, Lahore (Multan Campus)</div>
+          <div class="chip">Based in <strong>Multan, Pakistan</strong></div>
+        </div>
+
+        <p class="uni-text">
+          I’m a BS-IT student at University of Education Lahore (Multan Campus) and
+          working at a software house where I build funnels, automations and CRM
+          setups in <strong>GoHighLevel (GHL)</strong>.
+        </p>
+
+        <div class="glow"></div>
+      </div>
+
+      <div class="contact-block">
+        <div class="contact-block-title">Contact</div>
+        <div class="contact-row">
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">
+              <a href="mailto:aliarslan4491@gmail.com">aliarslan4491@gmail.com</a>
+            </div>
+          </div>
+          <div>
+            <div class="contact-label">Phone / WhatsApp</div>
+            <div class="contact-value">
+              <a href="tel:+923263233843">0326-3233843</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="socials">
+          <div class="social-links">
+            <a
+              class="social-pill"
+              href="https://www.facebook.com/share/1ACapFocoL/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="social-dot"></span>
+              <span>Facebook</span>
+            </a>
+            <a
+              class="social-pill"
+              href="https://www.instagram.com/aliarslan4491/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="social-dot"></span>
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#ghl">GHL Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </aside>
+
+    <!-- RIGHT / MAIN CONTENT -->
+    <main class="content">
+      <div class="top-nav">
+        <span>Portfolio • v1.0</span>
+        <span>Made with HTML &amp; CSS</span>
+      </div>
+
+      <!-- HERO -->
+      <header class="hero" id="top">
+        <h2>Welcome</h2>
+        <div class="hero-title-row">
+          <div class="hero-title">I build digital journeys with GHL &amp; web.</div>
+          <div class="hero-badge">Student • Developer</div>
+        </div>
+        <p class="hero-subtitle">
+          I’m <span class="hero-highlight">Ali Arslan</span>, a BS-IT student and
+          GHL developer from Multan. I enjoy building funnels, automation flows and
+          modern web interfaces that help businesses capture, nurture and convert leads.
+        </p>
+
+        <div class="hero-actions">
+          <button
+            class="btn-primary"
+            onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})"
+          >
+            View my projects →
+          </button>
+          <button
+            class="btn-ghost"
+            onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})"
+          >
+            Contact me
+          </button>
+        </div>
+
+        <div class="hero-meta">
+          <div class="hero-meta-item">BS-IT • University of Education Lahore</div>
+          <div class="hero-meta-item">Software House • GHL Specialist</div>
+          <div class="hero-meta-item">Open to remote &amp; onsite work</div>
+        </div>
+
+        <div class="hero-orbit">
+          <div class="hero-orbit-inner">
+            CODE · GHL · WEB
+          </div>
+          <div class="hero-orbit-dot"></div>
+        </div>
+      </header>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="section-header">
+          <div class="section-title">About</div>
+          <div class="section-pill">Background</div>
+        </div>
+        <div class="section-body two-col">
+          <div>
+            <p class="muted">
+              I’m a BS-IT student at the University of Education, Lahore (Multan Campus),
+              passionate about building real-world solutions while studying.
+            </p>
+            <div class="bullet-list">
+              <div class="bullet-item">
+                <div class="bullet-dot"></div>
+                <div>
+                  Working at a software house where I implement <strong>GoHighLevel (GHL)</strong>
+                  funnels, pipelines, automations and workflows for clients.
+                </div>
+              </div>
+              <div class="bullet-item">
+                <div class="bullet-dot"></div>
+                <div>
+                  Comfortable turning business requirements into working flows – from lead capture
+                  forms to follow-up email/SMS automations.
+                </div>
+              </div>
+              <div class="bullet-item">
+                <div class="bullet-dot"></div>
+                <div>
+                  Exploring <strong>front-end development</strong> so I can connect GHL backends
+                  with modern, responsive websites and landing pages.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="muted">
+              Outside of work and university, I keep learning by:
+            </p>
+            <div class="bullet-list">
+              <div class="bullet-item">
+                <div class="bullet-dot"></div>
+                <div>Cloning landing pages and portfolios to improve my UI/UX taste.</div>
+              </div>
+              <div class="bullet-item">
+                <div class="bullet-dot"></div>
+                <div>Practicing GHL automations for different industries.</div>
+              </div>
+              <div class="bullet-item">
+                <div class="bullet-dot"></div>
+                <div>Building a personal brand on Facebook &amp; Instagram.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills">
+        <div class="section-header">
+          <div class="section-title">Skills</div>
+          <div class="section-pill">Tech Stack</div>
+        </div>
+        <div class="section-body">
+          <div class="two-col">
+            <div>
+              <h3 style="font-size:0.98rem;margin-bottom:6px;">GoHighLevel / CRM</h3>
+              <p class="muted">
+                I work daily inside GHL to design funnels, build automations and manage client
+                pipelines.
+              </p>
+              <div class="tags-group">
+                <span class="tag"><strong>Funnels</strong> &nbsp;Landing flows</span>
+                <span class="tag"><strong>Workflows</strong> &nbsp;Automation rules</span>
+                <span class="tag"><strong>CRM</strong> &nbsp;Pipelines &amp; stages</span>
+                <span class="tag"><strong>Calendars</strong> &nbsp;Appointment setup</span>
+                <span class="tag"><strong>Email/SMS</strong> &nbsp;Follow-up sequences</span>
+              </div>
+            </div>
+            <div>
+              <h3 style="font-size:0.98rem;margin-bottom:6px;">Web &amp; IT</h3>
+              <p class="muted">
+                From my BS-IT degree and self-study, I’m building a strong technical foundation.
+              </p>
+              <div class="tags-group">
+                <span class="tag"><strong>HTML</strong> &amp; <strong>CSS</strong></span>
+                <span class="tag"><strong>JavaScript</strong> (basics)</span>
+                <span class="tag">Responsive layout</span>
+                <span class="tag">Git &amp; teamwork</span>
+                <span class="tag">Problem solving</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <div class="section-header">
+          <div class="section-title">Projects</div>
+          <div class="section-pill">Highlights</div>
+        </div>
+        <div class="section-body">
+          <p class="muted" style="margin-bottom:10px;">
+            A few examples of the kind of work I do. You can replace these with your real projects
+            later.
+          </p>
+          <div class="projects-grid">
+            <article class="project-card">
+              <div class="project-label">GHL Funnel</div>
+              <div class="project-title">Lead Generation Funnel for Local Service</div>
+              <p class="project-desc">
+                Designed a complete funnel in GoHighLevel for a local service business:
+                landing page, form, pipeline and automated follow-up.
+              </p>
+              <div class="project-meta">
+                <span>• GHL</span>
+                <span>• Funnels</span>
+                <span>• Email &amp; SMS</span>
+              </div>
+              <div class="project-link">Demo link (soon)</div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-label">Automation</div>
+              <div class="project-title">Appointment Booking Workflow</div>
+              <p class="project-desc">
+                Built a workflow that sends reminders, updates pipeline stages and notifies
+                team members when a lead books an appointment.
+              </p>
+              <div class="project-meta">
+                <span>• GHL Workflows</span>
+                <span>• Calendars</span>
+                <span>• Notifications</span>
+              </div>
+              <div class="project-link">Demo link (soon)</div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-label">Web</div>
+              <div class="project-title">Personal Portfolio Website</div>
+              <p class="project-desc">
+                A responsive one-page portfolio (this site) built with clean HTML and CSS,
+                inspired by modern developer profiles.
+              </p>
+              <div class="project-meta">
+                <span>• HTML/CSS</span>
+                <span>• Responsive</span>
+              </div>
+              <div class="project-link">You are here 👋</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- GHL SECTION -->
+      <section id="ghl">
+        <div class="section-header">
+          <div class="section-title">GoHighLevel</div>
+          <div class="section-pill">What I can do</div>
+        </div>
+        <div class="section-body two-col">
+          <div>
+            <p class="muted">
+              As a GHL specialist in a software house, I work on real client accounts and
+              handle complete setups.
+            </p>
+            <div class="bullet-list">
+              <div class="bullet-item">
+                <div class="bullet-dot"></div>
+                <div>Set up pipelines, stages and custom fields that match your sales process.</div>
+              </div>
+              <div class="bullet-item">
+                <div class="bullet-dot"></div>
+                <div>Design funnels &amp; landing pages aligned with your offer.</div>
+              </div>
+              <div class="bullet-item">
+                <div class="bullet-dot"></div>
+                <div>Create automations for follow-up, reminders and task creation.</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="muted">
+              If you’re a business owner or agency, I can help you with:
+            </p>
+            <div class="tags-group">
+              <span class="tag">New GHL account setup</span>
+              <span class="tag">Migration from other tools</span>
+              <span class="tag">Fix broken automations</span>
+              <span class="tag">Improve existing funnels</span>
+              <span class="tag">Reporting &amp; tracking</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="section-header">
+          <div class="section-title">Contact</div>
+          <div class="section-pill">Let’s work together</div>
+        </div>
+        <div class="section-body contact-grid">
+          <div>
+            <p class="contact-note">
+              Have a project in mind, need help with GHL, or want to collaborate on something
+              cool? Reach out and I’ll get back to you as soon as I can.
+            </p>
+            <div class="contact-inline">
+              <span>📧 &nbsp;<a href="mailto:aliarslan4491@gmail.com">aliarslan4491@gmail.com</a></span>
+              <span>📱 &nbsp;<a href="tel:+923263233843">0326-3233843</a></span>
+              <span>🌐 &nbsp;Multan, Pakistan</span>
+            </div>
+          </div>
+          <div>
+            <!-- This is a fake form – connect it to backend or GHL form later -->
+            <form class="mini-form" onsubmit="event.preventDefault(); alert('Thanks, your message is noted. Connect this form to your backend or GHL when you deploy.');">
+              <div>
+                <label for="name">Name</label>
+                <input id="name" type="text" placeholder="Your name" required />
+              </div>
+              <div>
+                <label for="email">Email</label>
+                <input id="email" type="email" placeholder="you@example.com" required />
+              </div>
+              <div>
+                <label for="message">Project / Message</label>
+                <textarea id="message" placeholder="Tell me briefly about your project..." required></textarea>
+              </div>
+              <button type="submit">Send message (demo)</button>
+            </form>
+          </div>
+        </div>
+        <div class="footer">
+          <span>© <span id="year"></span> Ali Arslan. All rights reserved.</span>
+          <span>Built with passion in Multan.</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
